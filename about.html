@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHISHX | About Us</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #05070d;
+    color: #e8edf7;
+    font-family: Arial, sans-serif;
+    padding: 35px 7%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 75px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #38bdf8;
+}
+
+.back {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px 0 75px;
+}
+
+.tag {
+    color: #fb7185;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: clamp(35px, 6vw, 60px);
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero p {
+    color: #9ba8bc;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+section {
+    margin-bottom: 65px;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.about-box {
+    background: #0c1220;
+    border: 1px solid #1e344d;
+    border-radius: 13px;
+    padding: 30px;
+    line-height: 1.9;
+    color: #b8c4d6;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: #0c1220;
+    border: 1px solid #1e344d;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.card h3 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #9ba8bc;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.team {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.member {
+    background: #0c1220;
+    border: 1px solid #1e344d;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.member h3 {
+    color: #fb7185;
+    margin-bottom: 10px;
+}
+
+.member p {
+    color: #9ba8bc;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tech span {
+    border: 1px solid #25618a;
+    color: #38bdf8;
+    padding: 12px 18px;
+    border-radius: 6px;
+    background: #0c1220;
+}
+
+footer {
+    text-align: center;
+    border-top: 1px solid #1e344d;
+    padding: 30px 0;
+    color: #8995aa;
+    font-size: 13px;
+}
+
+@media(max-width: 750px) {
+    body {
+        padding: 25px 5%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .team {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        margin-bottom: 45px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PHISHX.</div>
+    <a href="/" class="back">← BACK TO HOME</a>
+</header>
+
+<div class="hero">
+    <span class="tag">ABOUT OUR PROJECT</span>
+    <h1>SECURITY STARTS WITH <span>AWareness.</span></h1>
+    <p>
+        PHISHX is a cybersecurity awareness and phishing detection
+        project designed to help users identify suspicious digital
+        activities and understand safer online practices.
+    </p>
+</div>
+
+<section>
+    <h2 class="section-title">WHO WE ARE</h2>
+    <div class="about-box">
+        PHISHX is a student-developed cybersecurity project focused
+        on phishing awareness and basic security analysis.
+        It provides tools for URL scanning, suspicious message
+        detection, website security checks, threat awareness and
+        cybersecurity learning.
+
+        Our goal is to make basic digital safety knowledge and
+        security checks easier to understand and use.
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">PROJECT OBJECTIVES</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>01 / DETECT</h3>
+            <p>Identify common warning signs in suspicious URLs and messages.</p>
+        </div>
+
+        <div class="card">
+            <h3>02 / PROTECT</h3>
+            <p>Help users understand website security indicators and online risks.</p>
+        </div>
+
+        <div class="card">
+            <h3>03 / EDUCATE</h3>
+            <p>Promote cybersecurity awareness through learning resources and quizzes.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">TECHNOLOGY STACK</h2>
+
+    <div class="tech">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>Python</span>
+        <span>Flask</span>
+        <span>Local Storage</span>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">OUR TEAM</h2>
+
+    <div class="team">
+        <div class="member">
+            <h3>Krishna Chouhan</h3>
+            <p>Project development and integration</p>
+        </div>
+
+        <div class="member">
+            <h3>Saloni Verma</h3>
+            <p>Research and documentation</p>
+        </div>
+
+        <div class="member">
+            <h3>Vartika Nigam</h3>
+            <p>Content and cybersecurity awareness research</p>
+        </div>
+
+        <div class="member">
+            <h3>Mayur Carpenter</h3>
+            <p>Testing and project presentation support</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    PHISHX. | Cybersecurity Awareness Project
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHISHX | Website Audit</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+header {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #35c8ff;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.home {
+    color: #ff4f91;
+    text-decoration: none;
+}
+
+main {
+    max-width: 850px;
+    margin: 80px auto;
+}
+
+.tag {
+    color: #35c8ff;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: #35c8ff;
+}
+
+.description {
+    color: #aaa;
+    text-align: center;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.panel {
+    background: #101116;
+    border: 1px solid #303440;
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    background: #07080c;
+    border: 1px solid #454957;
+    border-radius: 7px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #35c8ff;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 18px;
+    background: linear-gradient(90deg, #168bdc, #e83d85);
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#result {
+    display: none;
+    margin-top: 25px;
+    background: #101116;
+    border: 1px solid #303440;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.check {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #292d37;
+    line-height: 1.5;
+}
+
+.status {
+    color: #35c8ff;
+    text-align: right;
+}
+
+.note {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #666;
+    font-size: 12px;
+    margin-top: 70px;
+}
+
+@media(max-width:600px) {
+    h1 { font-size: 30px; }
+    main { margin-top: 55px; }
+    .panel { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PHISHX.</div>
+    <a class="home" href="/">← BACK TO HOME</a>
+</header>
+
+<main>
+
+    <div class="tag">PHISHX SECURITY CENTER</div>
+
+    <h1>WEBSITE <span>AUDIT</span></h1>
+
+    <p class="description">
+        Examine important website security configurations
+        and identify potential weaknesses.
+    </p>
+
+    <section class="panel">
+
+        <h2>ENTER WEBSITE URL</h2>
+
+        <input
+            type="text"
+            id="websiteInput"
+            placeholder="https://example.com"
+        >
+
+        <button id="auditButton" onclick="runAudit()">
+            START WEBSITE AUDIT →
+        </button>
+
+        <p class="note">
+            Enter a public website URL. Only basic security
+            configuration checks will be performed.
+        </p>
+
+    </section>
+
+    <section id="result">
+
+        <h2>WEBSITE AUDIT REPORT</h2>
+
+        <div id="checks"></div>
+
+        <p class="note" id="auditNote"></p>
+
+    </section>
+
+</main>
+
+<footer>
+    PHISHX © 2026 | DIGITAL SECURITY
+</footer>
+
+<script>
+
+async function runAudit() {
+
+    const url = document.getElementById("websiteInput").value.trim();
+    const button = document.getElementById("auditButton");
+    const result = document.getElementById("result");
+    const checks = document.getElementById("checks");
+    const note = document.getElementById("auditNote");
+
+    if (!url) {
+        alert("Please enter a website URL.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "AUDITING WEBSITE...";
+    result.style.display = "block";
+    checks.textContent = "Connecting to audit service...";
+    note.textContent = "";
+
+    try {
+
+        const response = await fetch("/audit-website", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({url: url})
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || data.error) {
+            throw new Error(data.error || "Website audit failed.");
+        }
+
+        checks.textContent = "";
+
+        data.checks.forEach(item => {
+
+            const row = document.createElement("div");
+            row.className = "check";
+
+            const name = document.createElement("span");
+            name.textContent = item.name;
+
+            const status = document.createElement("span");
+            status.className = "status";
+            status.textContent = item.status;
+
+            row.appendChild(name);
+            row.appendChild(status);
+
+            checks.appendChild(row);
+
+        });
+
+        note.textContent = data.note || "";
+const passed = data.checks.filter(
+    item => item.status.toLowerCase().includes("pass")
+).length;
+
+const failed = data.checks.length - passed;
+
+const scanRecord = {
+    type: "Website Audit",
+    input: url,
+    risk: failed === 0 ? "LOW RISK" : "REVIEW REQUIRED",
+    score: passed + "/" + data.checks.length,
+    date: new Date().toLocaleString(),
+    details: data.checks.map(item => item.name + ": " + item.status)
+};
+
+let history = JSON.parse(localStorage.getItem("phishxHistory")) || [];
+
+history.unshift(scanRecord);
+
+localStorage.setItem("phishxHistory", JSON.stringify(history));
+    } catch (error) {
+
+        checks.textContent = "ERROR: " + error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "START WEBSITE AUDIT →";
+
+    }
+}
+
+</script>
+
+</body>
+</html>

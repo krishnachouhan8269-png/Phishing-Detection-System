@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHISHX | Cyber Academy</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #05070d;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    padding: 35px 7%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 65px;
+}
+
+.logo {
+    color: #38bdf8;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.back {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.hero {
+    margin-bottom: 45px;
+}
+
+.tag {
+    color: #fb7185;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    margin: 18px 0;
+}
+
+h1 span {
+    color: #38bdf8;
+}
+
+.hero p {
+    color: #aab3c5;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.section-title {
+    margin: 45px 0 22px;
+    font-size: 25px;
+}
+
+.topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.topic {
+    background: #0c1220;
+    border: 1px solid #1e344d;
+    border-radius: 13px;
+    padding: 25px;
+    transition: .25s;
+}
+
+.topic:hover {
+    border-color: #38bdf8;
+    transform: translateY(-4px);
+}
+
+.number {
+    color: #fb7185;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.topic h2 {
+    margin: 18px 0 12px;
+    font-size: 19px;
+}
+
+.topic p {
+    color: #aab3c5;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.topic button, .quiz button {
+    margin-top: 20px;
+    background: transparent;
+    color: #38bdf8;
+    border: 1px solid #38bdf8;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.topic button:hover, .quiz button:hover {
+    background: #38bdf8;
+    color: #05070d;
+}
+
+.lesson {
+    display: none;
+    background: #0c1220;
+    border: 1px solid #1e344d;
+    border-radius: 13px;
+    padding: 28px;
+    margin-top: 30px;
+    line-height: 1.8;
+}
+#lessonContent p {
+    color: #d1d5e0;
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 15px 0;
+}
+
+#lesson {
+    min-height: 200px;
+}
+.lesson p {
+    color: #c0cadb;
+    margin: 12px 0;
+}
+
+.lesson h2 {
+    color: #38bdf8;
+}
+
+.quiz {
+    margin-top: 50px;
+    padding: 28px;
+    background: #0c1220;
+    border: 1px solid #1e344d;
+    border-radius: 13px;
+}
+
+.quiz p {
+    color: #c0cadb;
+    margin: 18px 0;
+}
+
+.quiz label {
+    display: block;
+    margin: 12px 0;
+    color: #dce5f2;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 18px;
+    color: #38bdf8;
+}
+
+footer {
+    text-align: center;
+    color: #778399;
+    margin-top: 60px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    body { padding: 25px 5%; }
+    header { margin-bottom: 45px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PHISHX.</div>
+    <a class="back" href="/">← Back to Home</a>
+</header>
+
+<section class="hero">
+    <span class="tag">PHISHX / LEARN & PROTECT</span>
+    <h1>CYBER <span>ACADEMY.</span></h1>
+    <p>
+        Build your cybersecurity awareness. Learn how to recognize
+        online threats, protect your personal information and browse safely.
+    </p>
+</section>
+
+<h2 class="section-title">EXPLORE LEARNING MODULES</h2>
+
+<section class="topics">
+
+<div class="topic">
+    <span class="number">01 / AWARENESS</span>
+    <h2>Phishing Awareness</h2>
+    <p>Understand phishing attacks and learn to recognize suspicious messages.</p>
+    <button onclick="showLesson(0)">START LEARNING ↗</button>
+</div>
+<div class="topic">
+    <span class="number">02 / PASSWORDS</span>
+    <h2>Password Security</h2>
+    <p>Learn how strong passwords and multi-factor authentication protect accounts.</p>
+    <button onclick="showLesson(1)">START LEARNING ↗</button>
+</div>
+
+<div class="topic">
+    <span class="number">03 / ONLINE SCAMS</span>
+    <h2>OTP & Online Scams</h2>
+    <p>Understand OTP fraud, fake rewards and suspicious payment requests.</p>
+    <button onclick="showLesson(2)">START LEARNING ↗</button>
+</div>
+
+<div class="topic">
+    <span class="number">04 / WEBSITE SAFETY</span>
+    <h2>Fake Website Detection</h2>
+    <p>Learn to inspect website addresses and identify warning signs.</p>
+    <button onclick="showLesson(3)">START LEARNING ↗</button>
+</div>
+
+<div class="topic">
+    <span class="number">05 / HUMAN FACTORS</span>
+    <h2>Social Engineering</h2>
+    <p>Understand how scammers use urgency and impersonation to influence people.</p>
+    <button onclick="showLesson(4)">START LEARNING ↗</button>
+</div>
+
+<div class="topic">
+    <span class="number">06 / SAFE INTERNET</span>
+    <h2>Safe Browsing</h2>
+    <p>Explore practical habits for safer browsing and protecting your data.</p>
+    <button onclick="showLesson(5)">START LEARNING ↗</button>
+</div>
+
+</section>
+
+<section class="lesson" id="lesson">
+    <h2 id="lessonTitle"></h2>
+    <div id="lessonContent"></div>
+    <button onclick="closeLesson()">CLOSE LESSON</button>
+</section>
+
+<section class="quiz">
+    <span class="tag">TEST YOUR KNOWLEDGE</span>
+    <h2 class="section-title">CYBER SECURITY QUIZ</h2>
+
+    <p>1. Should you share your OTP with someone claiming to be bank support?</p>
+    <label><input type="radio" name="q1" value="wrong"> Yes, if they sound genuine</label>
+    <label><input type="radio" name="q1" value="correct"> No, never share your OTP</label>
+
+    <p>2. What should you do with a suspicious link?</p>
+    <label><input type="radio" name="q2" value="correct"> Verify it before opening</label>
+    <label><input type="radio" name="q2" value="wrong"> Open it immediately</label>
+
+    <p>3. Which is a better account security practice?</p>
+    <label><input type="radio" name="q3" value="wrong"> Reuse one password everywhere</label>
+    <label><input type="radio" name="q3" value="correct"> Use unique passwords and MFA</label>
+
+    <button onclick="checkQuiz()">SUBMIT ANSWERS ↗</button>
+    <div id="result"></div>
+</section>
+
+<footer>
+    PHISHX CYBER ACADEMY — LEARN SMART. STAY SECURE.
+</footer>
+
+<script>
+const lessons = [
+{
+title: "Phishing Awareness",
+content: [
+"Phishing is a type of online scam in which someone impersonates a trusted person or organization to trick users.",
+"Warning signs include unexpected messages, suspicious links, urgent requests and unusual sender addresses.",
+"Safety Tip: Verify the sender through an official channel before clicking links or sharing information."
+]
+},
+{
+title: "Password Security",
+content: [
+"Passwords help protect your online accounts and personal information.",
+"Use a unique, long password for every important account. A password manager can help you manage them.",
+"Safety Tip: Enable multi-factor authentication (MFA) wherever available."
+]
+},
+{
+title: "OTP & Online Scams",
+content: [
+"An OTP is a temporary code used to verify certain transactions or account activities.",
+"Scammers may pretend to be bank employees or customer support to request sensitive codes.",
+"Safety Tip: Never share your OTP, PIN or password with anyone."
+]
+},
+{
+title: "Fake Website Detection",
+content: [
+"Fake websites may imitate trusted brands to collect personal or financial information.",
+"Check the domain name carefully. Look for unusual spelling, unexpected redirects and suspicious requests.",
+"Safety Tip: HTTPS is useful, but it does not automatically mean a website is trustworthy."
+]
+},
+{
+title: "Social Engineering",
+content: [
+"Social engineering uses manipulation to influence people into revealing information or taking unsafe actions.",
+"Common warning signs include pressure, impersonation, unexpected requests and promises that seem too good to be true.",
+"Safety Tip: Pause and independently verify unusual requests."
+]
+},
+{
+title: "Safe Browsing",
+content: [
+"Safe browsing means using the internet carefully and protecting your devices and information.",
+"Keep your browser and operating system updated. Download software only from trusted sources.",
+"Safety Tip: Avoid entering personal information on websites you have not verified."
+]
+}
+];
+
+function showLesson(index) {
+    document.getElementById("lessonTitle").textContent = lessons[index].title;
+
+    const content = document.getElementById("lessonContent");
+    content.innerHTML = "";
+
+    lessons[index].content.forEach(item => {
+        const p = document.createElement("p");
+        p.textContent = item;
+        content.appendChild(p);
+    });
+
+    document.getElementById("lesson").style.display = "block";
+    document.getElementById("lesson").scrollIntoView({behavior:"smooth"});
+}
+
+function closeLesson() {
+    document.getElementById("lesson").style.display = "none";
+}
+
+function checkQuiz() {
+    let score = 0;
+
+    for (let i = 1; i <= 3; i++) {
+        const answer = document.querySelector('input[name="q' + i + '"]:checked');
+
+        if (answer && answer.value === "correct") {
+            score++;
+        }
+    }
+
+    document.getElementById("result").textContent =
+        "YOUR SCORE: " + score + " / 3";
+}
+</script>
+
+</body>
+</html>

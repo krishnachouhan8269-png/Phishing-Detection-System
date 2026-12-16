@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHISHX | Reports & History</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #05070d;
+    color: #e8edf7;
+    font-family: Arial, sans-serif;
+    padding: 35px 7%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 55px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #38bdf8;
+    letter-spacing: 3px;
+}
+
+.back {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.tag {
+    color: #fb7185;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.subtitle {
+    color: #8995aa;
+    margin-bottom: 35px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.stat, .history {
+    background: #0c1220;
+    border: 1px solid #1e344d;
+    border-radius: 12px;
+    padding: 23px;
+}
+
+.stat p {
+    color: #8995aa;
+    font-size: 13px;
+}
+
+.stat h2 {
+    margin-top: 15px;
+    font-size: 30px;
+    color: #38bdf8;
+}
+
+.history {
+    margin-top: 35px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 11px 17px;
+    background: transparent;
+    border: 1px solid #fb416c;
+    color: #fb7185;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.record {
+    padding: 18px 0;
+    border-bottom: 1px solid #263247;
+}
+
+.record h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+    overflow-wrap: anywhere;
+}
+
+.record p {
+    color: #9ba8bc;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.empty {
+    color: #8995aa;
+    text-align: center;
+    padding: 35px 10px;
+}
+
+@media(max-width: 750px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    h1 {
+        font-size: 29px;
+    }
+}
+
+@media(max-width: 450px) {
+    body {
+        padding: 25px 5%;
+    }
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    header, .history-header {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PHISHX.</div>
+    <a class="back" href="/">← BACK TO HOME</a>
+</header>
+
+<span class="tag">SECURITY DASHBOARD</span>
+<h1>REPORTS & HISTORY</h1>
+<p class="subtitle">Review your previous security analysis records.</p>
+
+<section class="stats">
+    <div class="stat">
+        <p>TOTAL SCANS</p>
+        <h2 id="total">0</h2>
+    </div>
+
+    <div class="stat">
+        <p>HIGH RISK</p>
+        <h2 id="high">0</h2>
+    </div>
+
+    <div class="stat">
+        <p>SUSPICIOUS</p>
+        <h2 id="medium">0</h2>
+    </div>
+
+    <div class="stat">
+        <p>LOW RISK</p>
+        <h2 id="low">0</h2>
+    </div>
+</section>
+
+<section class="history">
+    <div class="history-header">
+        <h2>SCAN HISTORY</h2>
+        <button onclick="clearHistory()">CLEAR HISTORY</button>
+    </div>
+
+    <div id="records"></div>
+</section>
+
+<script>
+function loadHistory() {
+    const history = JSON.parse(
+        localStorage.getItem("phishxHistory") || "[]"
+    );
+
+    document.getElementById("total").textContent = history.length;
+
+    document.getElementById("high").textContent =
+        history.filter(x => x.risk === "HIGH RISK" ||
+        x.risk === "POTENTIALLY PHISHING").length;
+
+    document.getElementById("medium").textContent =
+        history.filter(x => x.risk === "SUSPICIOUS").length;
+
+    document.getElementById("low").textContent =
+        history.filter(x => x.risk === "LOW RISK").length;
+
+    const records = document.getElementById("records");
+    records.innerHTML = "";
+
+    if (history.length === 0) {
+        records.innerHTML =
+            '<div class="empty">No scan records available yet.</div>';
+        return;
+    }
+
+    history.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "record";
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.type + " — " + item.risk;
+
+        const input = document.createElement("p");
+        input.textContent = "Input: " + item.input;
+
+        const score = document.createElement("p");
+        score.textContent = "Risk Score: " + item.score + "/100";
+
+        const date = document.createElement("p");
+        date.textContent = "Date: " + item.date;
+
+        div.append(heading, input, score, date);
+        records.appendChild(div);
+    });
+}
+
+function clearHistory() {
+    if (confirm("Are you sure you want to clear all scan history?")) {
+        localStorage.removeItem("phishxHistory");
+        loadHistory();
+    }
+}
+
+loadHistory();
+</script>
+
+</body>
+</html>

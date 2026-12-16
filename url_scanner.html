@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHISHX | URL Scanner</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #35c8ff;
+    letter-spacing: 2px;
+}
+
+.home {
+    color: #ff4f91;
+    text-decoration: none;
+}
+
+main {
+    max-width: 750px;
+    margin: 100px auto;
+    text-align: center;
+}
+
+.tag {
+    color: #35c8ff;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+h1 span {
+    color: #35c8ff;
+}
+
+.description {
+    color: #aaa;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+.scanner {
+    background: #101116;
+    border: 1px solid #303440;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: left;
+}
+
+.scanner h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    background: #07080c;
+    border: 1px solid #454957;
+    border-radius: 7px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #35c8ff;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 18px;
+    background: linear-gradient(90deg, #168bdc, #e83d85);
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#result {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #080a10;
+    border-radius: 9px;
+    border: 1px solid #343944;
+    overflow-wrap: anywhere;
+}
+
+#risk {
+    margin-bottom: 12px;
+}
+
+#score {
+    margin-bottom: 12px;
+    color: #35c8ff;
+}
+
+#reasons {
+    color: #ccc;
+    line-height: 1.8;
+}
+
+.note {
+    margin-top: 18px;
+    color: #888;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    color: #666;
+    font-size: 12px;
+    margin-top: 80px;
+}
+
+@media(max-width:600px) {
+    h1 { font-size: 31px; }
+    main { margin-top: 70px; }
+    .scanner { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PHISHX.</div>
+    <a class="home" href="/">← BACK TO HOME</a>
+</header>
+
+<main>
+    <div class="tag">PHISHX SECURITY CENTER</div>
+
+    <h1>URL <span>SCANNER</span></h1>
+
+    <p class="description">
+        Analyze suspicious website URLs and identify
+        potential phishing risk indicators.
+    </p>
+
+    <div class="scanner">
+        <h2>ANALYZE WEBSITE URL</h2>
+
+        <input
+            type="text"
+            id="urlInput"
+            placeholder="https://example.com"
+        >
+
+        <button id="analyzeButton" onclick="analyzeURL()">
+            ANALYZE URL →
+        </button>
+
+        <div id="result">
+            <h3 id="risk"></h3>
+            <p id="score"></p>
+            <div id="reasons"></div>
+        </div>
+
+        <p class="note">
+            This result is a rule-based risk estimate,
+            not a guarantee that a website is safe or malicious.
+        </p>
+    </div>
+</main>
+
+<footer>
+    PHISHX © 2026 | DIGITAL SECURITY
+</footer>
+
+<script>
+async function analyzeURL(){
+
+    const url = document.getElementById("urlInput").value.trim();
+    const result = document.getElementById("result");
+    const risk = document.getElementById("risk");
+    const score = document.getElementById("score");
+    const reasons = document.getElementById("reasons");
+    const button = document.getElementById("analyzeButton");
+
+    if(!url){
+        alert("Please enter a URL");
+        return;
+    }
+
+    result.style.display = "block";
+    risk.textContent = "ANALYZING...";
+    score.textContent = "";
+    reasons.textContent = "";
+    button.disabled = true;
+
+    try {
+        const response = await fetch("/analyze", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({url: url})
+        });
+
+        const data = await response.json();
+
+        if(!response.ok || data.error){
+            throw new Error(data.error || "Analysis failed");
+        }
+
+        risk.textContent = data.risk;
+        const scanRecord = {
+    type: "URL Scanner",
+    input: url,
+    risk: data.risk,
+    score: data.score,
+    date: new Date().toLocaleString(),
+    details: data.reasons
+};
+
+let history = JSON.parse(localStorage.getItem("phishxHistory")) || [];
+
+history.unshift(scanRecord);
+
+localStorage.setItem("phishxHistory", JSON.stringify(history));
+        score.textContent = "RISK SCORE: " + data.score + "/100";
+
+        reasons.textContent = data.reasons.length
+            ? "Detected indicators: " + data.reasons.join(", ")
+            : "No configured risk indicators detected.";
+
+        if(data.score >= 50){
+            risk.style.color = "#ff416c";
+        } else if(data.score >= 25){
+            risk.style.color = "#ffbd45";
+        } else {
+            risk.style.color = "#35d68a";
+        }
+
+    } catch(error) {
+        risk.textContent = "ERROR";
+        risk.style.color = "#ff416c";
+        score.textContent = "Could not analyze this URL.";
+        reasons.textContent = error.message;
+
+    } finally {
+        button.disabled = false;
+    }
+}
+</script>
+
+</body>
+</html>

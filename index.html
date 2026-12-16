@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHISHX | Digital Protection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05060b;
+      --blue: #38bdf8;
+      --rose: #ff3ca6;
+      --text: #f5f7ff;
+      --muted: #121827;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 43%, rgba(30, 103, 160, .16), transparent 36%),
+        radial-gradient(ellipse at 78% 72%, rgba(255, 60, 166, .08), transparent 30%),
+        var(--bg);
+      font-family: 'Poppins', sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .17;
+      background-image: linear-gradient(rgba(56,189,248,.08) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(56,189,248,.08) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    .topbar {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 27px clamp(22px, 7vw, 100px);
+    }
+    .logo {
+      color: var(--blue);
+      font: 800 23px 'Orbitron', sans-serif;
+      letter-spacing: 2px;
+      text-decoration: none;
+      text-shadow: 0 0 18px rgba(56,189,248,.45);
+    }
+    .menu-toggle {
+      width: 46px;
+      height: 42px;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 6px;
+      border: 1px solid rgba(56,189,248,.35);
+      border-radius: 10px;
+      background: rgba(8, 14, 25, .8);
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      width: 21px;
+      height: 2px;
+      border-radius: 5px;
+      background: var(--blue);
+      transition: transform .25s ease, opacity .2s ease;
+    }
+    .menu-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    .menu-panel {
+      position: absolute;
+      top: 82px;
+      right: clamp(22px, 7vw, 100px);
+      width: min(290px, calc(100vw - 44px));
+      padding: 13px;
+      display: none;
+      flex-direction: column;
+      background: rgba(8, 11, 20, .97);
+      border: 1px solid rgba(56,189,248,.42);
+      border-radius: 14px;
+      box-shadow: 0 15px 45px rgba(0,0,0,.55), 0 0 24px rgba(56,189,248,.12);
+      backdrop-filter: blur(16px);
+    }
+    .menu-panel.open { display: flex; }
+    .menu-panel a {
+      padding: 12px 13px;
+      color: #dce7f4;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      border-radius: 8px;
+      transition: .2s ease;
+    }
+    .menu-panel a:hover {
+      color: white;
+      background: rgba(56,189,248,.1);
+      box-shadow: inset 2px 0 var(--rose);
+    }
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: calc(100vh - 95px);
+      padding: 30px 22px 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .eyebrow {
+      color: var(--rose);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    .shield-wrap {
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      margin: 27px 0 12px;
+      border: 1px solid rgba(56,189,248,.38);
+      border-radius: 32px;
+      background: linear-gradient(145deg, rgba(56,189,248,.13), rgba(255,60,166,.08));
+      box-shadow: 0 0 32px rgba(56,189,248,.18), inset 0 0 22px rgba(56,189,248,.08);
+      transform: rotate(45deg);
+    }
+    .shield {
+      width: 58px;
+      height: 66px;
+      transform: rotate(-45deg);
+      filter: drop-shadow(0 0 10px rgba(56,189,248,.6));
+    }
+    h1 {
+      max-width: 900px;
+      margin: 18px 0 17px;
+      font: 700 clamp(34px, 6vw, 66px)/1.18 'Orbitron', sans-serif;
+      letter-spacing: -1.8px;
+    }
+    h1 span {
+      color: var(--blue);
+      text-shadow: 0 0 24px rgba(56,189,248,.42);
+    }
+    .description {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: clamp(13px, 1.5vw, 15px);
+      line-height: 1.9;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      min-height: 54px;
+      margin-top: 39px;
+      padding: 0 28px;
+      color: #061019;
+      background: linear-gradient(100deg, var(--blue), #7dd3fc 58%, #ff83c7);
+      border: 0;
+      border-radius: 8px;
+      box-shadow: 0 0 25px rgba(56,189,248,.23), 0 0 35px rgba(255,60,166,.1);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 32px rgba(56,189,248,.4), 0 0 40px rgba(255,60,166,.18);
+    }
+    .footer-note {
+      margin-top: 25px;
+      color: #687386;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+    }
+    @media (max-width: 600px) {
+      .topbar { padding-top: 20px; }
+      .hero { min-height: calc(100vh - 78px); padding-bottom: 48px; }
+      .shield-wrap { width: 92px; height: 92px; border-radius: 26px; }
+      .shield { width: 49px; height: 56px; }
+      h1 { letter-spacing: -1px; }
+      .cta { width: min(100%, 340px); padding: 0 16px; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/">PHISHX.</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu-panel" id="menuPanel" aria-label="Main navigation">
+      <a href="/">HOME</a>
+      <a href="/url-scanner">URL SCANNER</a>
+      <a href="/message-detector">MESSAGE DETECTOR</a>
+      <a href="/website-audit">WEBSITE AUDIT</a>
+      <a href="/threat-intelligence">THREAT INTELLIGENCE</a>
+      <a href="/cyber-academy">CYBER ACADEMY</a>
+      <a href="/reports">REPORTS &amp; HISTORY</a>
+      <a href="/about">ABOUT US</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="eyebrow">Cyber Security • Digital Protection</div>
+    <div class="shield-wrap" aria-hidden="true">
+      <svg class="shield" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 4L55 13V31C55 47 45 59 32 67C19 59 9 47 9 31V13L32 4Z" stroke="#38BDF8" stroke-width="3" fill="rgba(56,189,248,.08)"/>
+        <path d="M21 35L28 42L44 25" stroke="#FF3CA6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>YOUR DIGITAL WORLD.<br><span>YOUR SECURITY.</span></h1>
+    <p class="description">
+      Stay alert. Stay protected. Identify suspicious links, risky messages
+      and potential online scams with PHISHX.
+    </p>
+    <a class="cta" href="/protection">GO FOR PHISHING PROTECTION <span aria-hidden="true">↗</span></a>
+    <div class="footer-note">THINK BEFORE YOU CLICK</div>
+  </main>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const menuPanel = document.getElementById("menuPanel");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuPanel.classList.toggle("open");
+      menuToggle.classList.toggle("active", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!menuPanel.contains(event.target) && !menuToggle.contains(event.target)) {
+        menuPanel.classList.remove("open");
+        menuToggle.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    menuPanel.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuPanel.classList.remove("open");
+        menuToggle.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+</body>
+</html>

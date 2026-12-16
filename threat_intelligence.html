@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHISHX | Threat Intelligence</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 25px;
+}
+
+header {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #35c8ff;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.home {
+    color: #ff4f91;
+    text-decoration: none;
+}
+
+main {
+    max-width: 1000px;
+    margin: 75px auto;
+}
+
+.tag {
+    color: #35c8ff;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: #35c8ff;
+}
+
+.description {
+    color: #aaa;
+    text-align: center;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: #101116;
+    border: 1px solid #303440;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.card h3 {
+    color: #35c8ff;
+    margin-bottom: 12px;
+    font-size: 17px;
+}
+
+.card p {
+    color: #aaa;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 16px;
+    color: #ff4f91;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.notice {
+    background: #101116;
+    border-left: 3px solid #35c8ff;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 7px;
+}
+
+.notice p {
+    color: #aaa;
+    line-height: 1.7;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+footer {
+    text-align: center;
+    color: #666;
+    font-size: 12px;
+    margin-top: 75px;
+}
+
+@media(max-width:650px) {
+    h1 { font-size: 29px; }
+    .grid { grid-template-columns: 1fr; }
+    main { margin-top: 55px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PHISHX.</div>
+    <a class="home" href="/">← BACK TO HOME</a>
+</header>
+
+<main>
+
+    <div class="tag">PHISHX SECURITY CENTER</div>
+
+    <h1>THREAT <span>INTELLIGENCE</span></h1>
+
+    <p class="description">
+        Explore cybersecurity threats, phishing techniques
+        and trusted threat intelligence resources.
+    </p>
+
+    <h2 class="section-title">THREAT CATEGORIES</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>01. Phishing Attacks</h3>
+            <p>
+                Learn how attackers use deceptive emails,
+                messages and websites to obtain sensitive information.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>02. Malicious Domains</h3>
+            <p>
+                Understand suspicious domains, fake websites
+                and the risks associated with unknown links.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>03. Malware Threats</h3>
+            <p>
+                Explore malware categories, their impact
+                and basic prevention practices.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>04. Social Engineering</h3>
+            <p>
+                Understand how scammers use impersonation,
+                urgency and manipulation to deceive users.
+            </p>
+        </div>
+
+    </div>
+
+    <h2 class="section-title" style="margin-top:40px">
+        TRUSTED THREAT INTELLIGENCE SOURCES
+    </h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>CISA</h3>
+            <p>
+                Official cybersecurity alerts, advisories
+                and threat information.
+            </p>
+            <a href="https://www.cisa.gov/news-events/cybersecurity-advisories"
+               target="_blank" rel="noopener noreferrer">
+                EXPLORE CISA →
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Google Safe Browsing</h3>
+            <p>
+                Information about unsafe websites
+                and web browsing protection.
+            </p>
+            <a href="https://safebrowsing.google.com/"
+               target="_blank" rel="noopener noreferrer">
+                EXPLORE SAFE BROWSING →
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>VirusTotal</h3>
+            <p>
+                A resource for checking URLs, files
+                and domains using multiple security engines.
+            </p>
+            <a href="https://www.virustotal.com/"
+               target="_blank" rel="noopener noreferrer">
+                EXPLORE VIRUSTOTAL →
+            </a>
+        </div>
+
+        <div class="card">
+            <h3> CERT-In</h3>
+            <p>
+                India's national cybersecurity incident
+                response and advisory resources.
+            </p>
+            <a href="https://www.cert-in.org.in/"
+               target="_blank" rel="noopener noreferrer">
+                EXPLORE CERT-IN →
+            </a>
+        </div>
+
+    </div>
+
+    <div class="notice">
+        <h3>SECURITY NOTICE</h3>
+        <p>
+            PHISHX currently provides educational threat
+            information and links to external trusted resources.
+            It does not yet provide a live threat intelligence feed.
+            Always verify suspicious information through reliable sources.
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    PHISHX © 2026 | DIGITAL SECURITY
+</footer>
+
+</body>
+</html>

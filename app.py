@@ -2,8 +2,12 @@
 from flask import Flask, send_file, request, jsonify
 from urllib.parse import urlparse
 import ipaddress
+<<<<<<< HEAD
 import requests
 import socket
+=======
+
+>>>>>>> origin/main
 app = Flask(__name__)
 
 
